@@ -1,5 +1,11 @@
 # tinyMedVlm
 
+## Experiment aims
+
+1. **Build a small medical VLM for on-device use.** Can a compact model answer medical image questions accurately enough for a chosen task while responding faster and fitting within the target device’s memory? This release measures held-out task accuracy. End-to-end latency and peak memory on the target device remain to be measured.
+2. **Find out when more visual tokens help.** Compare 256, 512 and 1,024 visual tokens to see whether retaining more image detail improves captioning and visual grounding enough to justify the extra computation. The 256-token model had the largest grounding gap in Stage 1. Only that configuration advanced to instruction tuning, so the effect of token count on final VQA accuracy remains open.
+3. **Test whether specialization can outperform a general-purpose VLM.** Medical VQA and lesion-specific questions let us ask whether a small model trained for these tasks can outperform a general-purpose model on the same images and questions. This release provides the specialist’s scores. A head-to-head comparison using the same splits, prompts and scoring is still needed.
+
 | Stage | Work | Location |
 |---|---|---|
 | 1 | Projector alignment, evaluation, and analysis | [Guide](stage1/README.md) · [Results](stage1/analysis/) · [Scripts](stage1/scripts/) |
