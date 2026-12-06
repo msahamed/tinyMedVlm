@@ -32,6 +32,12 @@ print(answer)
 
 Select any released model with `TinyMedVLM(checkpoint="stage1/aligned-512.pt")`. Use the caption prompt “Describe the radiological findings in this image.” for the alignment checkpoints.
 
+## Medical VQA benchmark dataset
+
+Seven models answered the same 7,547 questions from VQA-RAD (375), English SLAKE (1,061), and PathVQA (6,111). The response table contains one row per question with the image ID, reference answer, and all seven model responses. The dataset card documents the project-specific splits, six scoring metrics, and automated semantic judge. [Browse the benchmark dataset](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses)
+
+[Download the response table](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/resolve/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/responses.parquet) · [Per-answer metrics](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/resolve/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/per_answer_metrics.parquet) · [Overall and per-dataset scores](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/blob/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/scores.json)
+
 ## Training history
 
 | Stage | Data and objective | What trained | Selection |
