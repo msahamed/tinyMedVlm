@@ -1,0 +1,29 @@
+{
+  "arm": "A",
+  "validation": {
+    "A": {
+      "preference": 0.875,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "caption_val_loss": 2.872083888667136
+    },
+    "B": {
+      "preference": 0.875,
+      "difference_ci": [
+        -0.075,
+        0.075
+      ],
+      "caption_val_loss": 2.871943042104088
+    },
+    "C": {
+      "preference": 0.875,
+      "difference_ci": [
+        0.0,
+        0.0
+      ],
+      "caption_val_loss": 2.872211093239207
+    }
+  }
+}

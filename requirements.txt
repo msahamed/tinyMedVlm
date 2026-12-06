@@ -1,0 +1,13 @@
+torch>=2.6
+transformers==4.57.6
+Pillow>=10
+datasets>=3,<5
+sentencepiece
+jupyterlab
+sacrebleu>=2,<3
+peft==0.17.1
+bert-score
+rouge-score
+numpy
+matplotlib
+pandas
