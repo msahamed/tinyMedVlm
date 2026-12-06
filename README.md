@@ -38,6 +38,8 @@ Seven models answered the same 7,547 questions from VQA-RAD (375), English SLAKE
 
 [Download the response table](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/resolve/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/responses.parquet) · [Per-answer metrics](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/resolve/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/per_answer_metrics.parquet) · [Overall and per-dataset scores](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/blob/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/scores.json)
 
+The benchmark code includes the [inference runner](benchmarks/comparison/run.py), [GPU profiler](benchmarks/comparison/profile_gpu.py), and [answer scoring and export script](benchmarks/comparison/score.py).
+
 ## Training history
 
 | Stage | Data and objective | What trained | Selection |
