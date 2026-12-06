@@ -89,3 +89,7 @@ done
 Stage 3 uses the saved validation-selected Stage 2 arm A. Evaluating the aligned checkpoint also evaluates the extension and records the Stage 3A selection. For a new experiment use a fresh output directory or checkout because trainers resume from existing state. The Stage 1 guide describes step losses, throughput, GPU telemetry, estimated energy and optional rental cost. [Training checklist](TRAINING_CHECKLIST.md)
 
 Recreate the fixed VQA image swaps with `python stage3/shuffle_vqa.py`. From `stage1/`, run `../.venv/bin/python scripts/05_experiment.py evaluate ../stage3/data/test-shuffled.jsonl --online-vision --tokens 256 --checkpoint ../stage3/results/sft.pt` to generate the shuffled answers. For historical pre-SFT VQA, the original panel contained all prepared VQA-RAD and SLAKE test questions plus only the 541 lesion-worded PathVQA questions.
+
+## Contact
+
+For questions about tinyMedVlm, contact Sabber Ahamed at [sabbers@gmail.com](mailto:sabbers@gmail.com) or visit [sabberahamed.com](https://sabberahamed.com).
