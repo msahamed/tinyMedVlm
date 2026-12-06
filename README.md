@@ -36,6 +36,15 @@ Select any released model with `TinyMedVLM(checkpoint="stage1/aligned-512.pt")`.
 
 Seven models answered the same 7,547 questions from VQA-RAD (375), English SLAKE (1,061), and PathVQA (6,111). The response table contains one row per question with the image ID, reference answer, and all seven model responses. The dataset card documents the project-specific splits, six scoring metrics, and automated semantic judge. [Browse the benchmark dataset](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses)
 
+**tinyMedVLM benchmark results.** Bold scores mark the highest observed value among the seven models for that metric and split, using unrounded scores.
+
+| Split | Strict EM | Normalized EM | Token F1 | Token recall | Closed accuracy | Semantic agreement |
+|---|---:|---:|---:|---:|---:|---:|
+| Overall | **53.4%** | **53.6%** | **56.0%** | 55.9% | **79.4%** | **54.9%** |
+| VQA-RAD | 37.9% | 37.9% | 42.5% | 43.3% | 62.5% | 43.5% |
+| English SLAKE | **58.6%** | **59.8%** | **64.0%** | 63.9% | 72.1% | 63.1% |
+| PathVQA | **53.5%** | **53.5%** | **55.4%** | **55.3%** | **81.2%** | **54.2%** |
+
 [Download the response table](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/resolve/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/responses.parquet) · [Per-answer metrics](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/resolve/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/per_answer_metrics.parquet) · [Overall and per-dataset scores](https://huggingface.co/datasets/sabber/tinyMedVlm-vqa-responses/blob/cfcb1648a1e3b79ed6546f32b5daf0a38fe4828f/scores.json)
 
 The benchmark code includes the [inference runner](benchmarks/comparison/run.py), [GPU profiler](benchmarks/comparison/profile_gpu.py), and [answer scoring and export script](benchmarks/comparison/score.py).
