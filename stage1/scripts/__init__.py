@@ -1,9 +1,11 @@
 """Inference with the published tinyMedVlm projectors and Qwen adapters."""
+import json
 from importlib import import_module
 from pathlib import Path
 
 import torch
 from huggingface_hub import hf_hub_download, snapshot_download
+from huggingface_hub.utils import EntryNotFoundError
 from PIL import Image
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -16,12 +18,20 @@ BASES = {
 
 class TinyMedVLM:
     def __init__(self, checkpoint="stage3/sft.pt", repo="sabber/tinyMedVlm", revision=None, models_dir=None):
-        paths = [str(Path(models_dir) / name.split("/")[1]) if models_dir else
-                 snapshot_download(name, revision=sha, allow_patterns=["*.json", "*.safetensors", "*.model", "*.txt", "*.jinja"])
-                 for name, sha in BASES.items()]
         path = Path(checkpoint)
+        bases = BASES
         if not path.is_file():
+            if repo == "sabber/tinyMedVlm":
+                try:
+                    config = hf_hub_download(repo, "config.json", revision=revision)
+                except EntryNotFoundError:
+                    pass  # Older releases and offline caches may only contain the checkpoint.
+                else:
+                    bases = json.loads(Path(config).read_text())["base_model_revisions"]
             path = hf_hub_download(repo, checkpoint, revision=revision)
+        paths = [str(Path(models_dir) / name.split("/")[1]) if models_dir else
+                 snapshot_download(name, revision=bases[name], allow_patterns=["*.json", "*.safetensors", "*.model", "*.txt", "*.jinja"])
+                 for name in BASES]
         saved = torch.load(path, weights_only=True, map_location="cpu")
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.tok = AutoTokenizer.from_pretrained(paths[0], local_files_only=True)
